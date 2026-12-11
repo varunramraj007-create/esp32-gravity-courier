@@ -1,0 +1,108 @@
+menu "Gravity Courier"
+
+    menu "Screen (ST7789 240x240)"
+        config GC_PIN_SCLK
+            int "SCK / SCL pin"
+            default 18
+        config GC_PIN_MOSI
+            int "MOSI / SDA pin"
+            default 23
+        config GC_PIN_RST
+            int "RES (reset) pin"
+            default 17
+        config GC_PIN_DC
+            int "DC pin"
+            default 16
+        config GC_PIN_CS
+            int "CS pin (-1 if the module has no CS)"
+            default 5
+            range -1 39
+        config GC_PIN_BL
+            int "BLK (backlight) pin (-1 = always on)"
+            default 4
+            range -1 39
+        config GC_PIN_TE
+            int "TE (tearing effect) pin (-1 = not connected)"
+            default -1
+            range -1 39
+            help
+                Most cheap modules don't break out TE. If yours does, connect it
+                (GPIO 19 is free) and frames will start in step with the panel.
+
+        choice GC_SPI_SPEED
+            prompt "SPI clock"
+            default GC_SPI_40MHZ
+            help
+                40 MHz is safe for unknown modules. Try 80 MHz at the bench: a
+                faster transfer makes any tearing smaller.
+            config GC_SPI_20MHZ
+                bool "20 MHz"
+            config GC_SPI_40MHZ
+                bool "40 MHz"
+            config GC_SPI_80MHZ
+                bool "80 MHz"
+        endchoice
+        config GC_SPI_MHZ
+            int
+            default 20 if GC_SPI_20MHZ
+            default 80 if GC_SPI_80MHZ
+            default 40
+
+        config GC_SPI_MODE
+            int "SPI mode (modules without CS usually need 3)"
+            range 0 3
+            default 3 if GC_PIN_CS = -1
+            default 0
+        config GC_INVERT_COLORS
+            bool "Invert colours (most IPS ST7789 modules need this)"
+            default y
+        config GC_X_GAP
+            int "X offset of the 240x240 window in panel memory"
+            default 0
+        config GC_Y_GAP
+            int "Y offset of the 240x240 window in panel memory"
+            default 0
+        config GC_PANEL_REFRESH
+            hex "Panel refresh (ST7789 FRCTRL2 value; 0x0F = 60 Hz)"
+            default 0x0F
+            range 0x00 0x1F
+        config GC_STRIP_LINES
+            int "Lines per DMA strip"
+            default 24
+            range 8 60
+        config GC_TARGET_FPS
+            int "Target frames per second (game logic always runs at 60 Hz)"
+            default 30
+            range 10 60
+    endmenu
+
+    menu "Buttons (wired to GND, internal pull-ups)"
+        config GC_PIN_UP
+            int "Up"
+            default 32
+        config GC_PIN_DOWN
+            int "Down"
+            default 33
+        config GC_PIN_LEFT
+            int "Left"
+            default 25
+        config GC_PIN_RIGHT
+            int "Right"
+            default 26
+        config GC_PIN_A
+            int "A (flip / confirm)"
+            default 27
+        config GC_PIN_B
+            int "B (grab / back)"
+            default 14
+        config GC_PIN_START
+            int "START (pause)"
+            default 13
+    endmenu
+
+    config GC_PIN_BUZZER
+        int "Passive buzzer pin (-1 = no sound)"
+        default 22
+        range -1 39
+
+endmenu
