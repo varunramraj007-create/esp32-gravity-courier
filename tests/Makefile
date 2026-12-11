@@ -7,7 +7,7 @@ CORE     := ../components/courier_core
 CPPFLAGS := -I$(CORE)/include -I.
 SRCS     := $(wildcard $(CORE)/src/*.c) $(wildcard $(CORE)/assets/*.c)
 HDRS     := $(wildcard $(CORE)/include/*.h) $(wildcard *.h)
-TESTS    := test_level test_body test_world test_env test_input test_sound
+TESTS    := test_level test_body test_world test_env test_input test_sound test_save
 BIN      := bin
 
 .PHONY: all test clean
