@@ -2,6 +2,7 @@
  * checkpoints, the hidden crate and delivery. */
 #include "world.h"
 #include "buttons.h"
+#include "env.h"
 #include "tuning.h"
 
 #define SPIKE_INSET_PX 3   /* spikes are a little forgiving at their edges */
@@ -18,14 +19,42 @@ static int body_overlaps_tile(const body_t *b, tpos_t t, int inset)
                    TILE_PX - 2 * inset, TILE_PX - 2 * inset);
 }
 
+static int platform_hit(const platform_def_t *p, uint32_t t, int x, int y, int w, int h)
+{
+    int px, py;
+    env_platform_pos(p, t, &px, &py);
+    return overlap(x, y, w, h, px, py, p->w * TILE_PX, TILE_PX);
+}
+
 int world_rect_solid(void *ctx, int x, int y, int w, int h)
 {
     world_t *wd = ctx;
-    return level_rect_solid((void *)wd->lv, x, y, w, h);
+    if (level_rect_solid((void *)wd->lv, x, y, w, h))
+        return 1;
+    for (uint8_t i = 0; i < wd->lv->n_platforms; i++)
+        if (platform_hit(&wd->lv->platforms[i], wd->s.env_ticks, x, y, w, h))
+            return 1;
+    return 0;
+}
+
+static int laser_hit(const world_t *w, int x, int y, int wpx, int hpx)
+{
+    for (uint8_t i = 0; i < w->lv->n_lasers; i++) {
+        const laser_def_t *l = &w->lv->lasers[i];
+        int lx, ly, lw, lh;
+        if (!env_laser_on(l, w->s.env_ticks))
+            continue;
+        env_laser_rect(l, &lx, &ly, &lw, &lh);
+        if (overlap(x, y, wpx, hpx, lx, ly, lw, lh))
+            return 1;
+    }
+    return 0;
 }
 
 int world_rect_hazard(const world_t *w, int x, int y, int wpx, int hpx)
 {
+    if (laser_hit(w, x, y, wpx, hpx))
+        return 1;
     int tx0 = x / TILE_PX - 1, tx1 = (x + wpx) / TILE_PX + 1;
     int ty0 = y / TILE_PX - 1, ty1 = (y + hpx) / TILE_PX + 1;
     for (int ty = ty0; ty <= ty1; ty++)
@@ -165,6 +194,29 @@ static uint16_t pickups(world_t *w)
     return ev;
 }
 
+/* A body standing on a platform moves with it. Called after env_ticks has
+ * advanced: the platform moved from its (t-1) position to its t position. */
+static void ride_platforms(world_t *w, body_t *b)
+{
+    const level_t *lv = w->lv;
+    uint32_t t = w->s.env_ticks;
+    int bx = body_px_x(b), by = body_px_y(b);
+    for (uint8_t i = 0; i < lv->n_platforms; i++) {
+        const platform_def_t *p = &lv->platforms[i];
+        if (!platform_hit(p, t - 1, bx, by + b->grav, b->w_px, b->h_px) ||
+            platform_hit(p, t - 1, bx, by, b->w_px, b->h_px))
+            continue;
+        int ox, oy, nx, ny;
+        env_platform_pos(p, t - 1, &ox, &oy);
+        env_platform_pos(p, t, &nx, &ny);
+        if (!world_rect_solid(w, bx + nx - ox, by + ny - oy, b->w_px, b->h_px)) {
+            b->x += FX(nx - ox);
+            b->y += FX(ny - oy);
+        }
+        return;
+    }
+}
+
 uint16_t world_step(world_t *w, uint8_t held, uint8_t pressed)
 {
     if (w->delivered)
@@ -176,11 +228,15 @@ uint16_t world_step(world_t *w, uint8_t held, uint8_t pressed)
     if (held & BTN_LEFT) s->facing = -1;
 
     uint16_t ev = handle_input(w, pressed);
-    body_step(&s->robot, walk_speed(w, held), world_rect_solid, w);
-    if (s->pkg_state == PKG_CARRIED)
+    ride_platforms(w, &s->robot);
+    body_step(&s->robot, walk_speed(w, held) + env_conveyor_push(w->lv, &s->robot),
+              world_rect_solid, w);
+    if (s->pkg_state == PKG_CARRIED) {
         place_carried(s);
-    else
-        body_step(&s->pkg, 0, world_rect_solid, w);
+    } else {
+        ride_platforms(w, &s->pkg);
+        body_step(&s->pkg, env_conveyor_push(w->lv, &s->pkg), world_rect_solid, w);
+    }
 
     if (failed(w)) {
         w->s = w->checkpoint;
