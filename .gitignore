@@ -1,0 +1,12 @@
+.superpowers/
+build/
+sdkconfig
+sdkconfig.old
+tests/bin/
+host/out/
+host/courier
+host/*.o
+__pycache__/
+*.pyc
+managed_components/
+dependencies.lock
