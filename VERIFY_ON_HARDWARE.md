@@ -1,6 +1,6 @@
 # Verify on hardware
 
-Everything that can be tested without a board already is (570 host checks, 12 level
+Everything that can be tested without a board already is (577 host checks, 12 level
 replays, a clean firmware build). These are the things only the real parts can show. Tick
 them off at the bench and note the values that worked.
 
@@ -12,9 +12,9 @@ them off at the bench and note the values that worked.
 - [ ] **No offset:** the HUD bar is flush at the top and the floor at the bottom, with no noise
       stripe. X/Y offset that worked: ______
 - [ ] **CS / SPI mode:** module has CS? yes / no. CS pin = ______, SPI mode = ______
-- [ ] **80 MHz:** set the SPI clock to 80 MHz. Is the picture still clean? yes / no
-- [ ] **Frame rate** from the monitor log (`fps … draw … spi wait …`): at 40 MHz ______ fps,
-      at 80 MHz ______ fps. Target is 30.
+- [ ] **80 MHz** (default pins 18/23/5 only): set the SPI clock to 80 MHz. Is the picture still clean? yes / no
+- [ ] **Frame rate** from the monitor log (`fps … frame … draw … spi wait … stack free …`):
+      at 40 MHz ______ fps, at 80 MHz ______ fps. Target is 30. Stack free: ______ bytes.
 - [ ] **Tearing** while the robot walks and the level scrolls: none / faint / obvious.
       Panel refresh value tried: ______
 - [ ] TE pin (only if the module has one) wired and set: tearing gone? yes / no

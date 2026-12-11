@@ -173,6 +173,41 @@ static void test_drop_refused_at_wall(void)
     CHECK_INT(w.s.pkg_state, PKG_CARRIED);
 }
 
+/* A checkpoint touched in mid-air would save a moment that's already a fall:
+ * it only counts once the robot stands on something. */
+static void test_checkpoint_ignored_in_mid_air(void)
+{
+    const char *rows[LEVEL_H] = {
+        "############", "#S.........#", "#..........#", "#..........#",
+        "#..........#", "#..........#", "#K.........#", "#..........#",
+        "#..........#", "#..........#", "#..........#", "#..........#",
+        "#..P......H#", "############",
+    };
+    level_t lv;
+    fixture_level(&lv, g_buf, rows);
+    world_t w;
+    world_init(&w, &lv);
+    uint16_t ev = run(&w, 0, 0, 120);          /* fall from row 1 past K to the floor */
+    CHECK(w.s.robot.grounded);
+    CHECK(!(ev & EV_CHECKPOINT));
+    CHECK_INT(w.last_checkpoint, 0xFF);
+}
+
+/* A loose package riding a belt into spikes is already lost: touching a
+ * checkpoint then must not save that moment (or every retry fails again). */
+static void test_checkpoint_ignored_while_package_doomed(void)
+{
+    level_t lv = make("#S.K..P..^H#", "######>>>>##");
+    world_t w;
+    world_init(&w, &lv);
+    uint16_t ev = run(&w, BTN_RIGHT, 0, 25);    /* reach K before the package dies */
+    CHECK(!(ev & EV_CHECKPOINT));
+    CHECK(run_until(&w, 0, EV_FAIL, 200) & EV_FAIL);
+    run(&w, 0, 0, 200);                          /* after the restart: no fail loop */
+    CHECK_INT(w.last_checkpoint, 0xFF);
+    CHECK(body_px_x(&w.s.robot) < 2 * TILE_PX);  /* back at the start */
+}
+
 int main(void)
 {
     test_grab_and_deliver();
@@ -184,5 +219,7 @@ int main(void)
     test_stars();
     test_heavy_package();
     test_drop_refused_at_wall();
+    test_checkpoint_ignored_in_mid_air();
+    test_checkpoint_ignored_while_package_doomed();
     return TEST_REPORT("test_world");
 }

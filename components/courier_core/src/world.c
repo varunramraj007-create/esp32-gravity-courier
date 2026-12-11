@@ -171,6 +171,18 @@ static int failed(const world_t *w)
     return 0;
 }
 
+/* A checkpoint only saves a moment the player can recover from: the robot
+ * standing, and the package carried or at rest off any belt. */
+static int safe_to_save(const world_t *w)
+{
+    const world_snap_t *s = &w->s;
+    if (!s->robot.grounded)
+        return 0;
+    if (s->pkg_state == PKG_CARRIED)
+        return 1;
+    return s->pkg.grounded && env_conveyor_push(w->lv, &s->pkg) == 0;
+}
+
 static uint16_t pickups(world_t *w)
 {
     uint16_t ev = 0;
@@ -180,7 +192,7 @@ static uint16_t pickups(world_t *w)
         w->crate_found = 1;
         ev |= EV_CRATE;
     }
-    for (uint8_t i = 0; i < lv->n_checkpoints; i++) {
+    for (uint8_t i = 0; i < lv->n_checkpoints && safe_to_save(w); i++) {
         if (i != w->last_checkpoint && body_overlaps_tile(r, lv->checkpoints[i], 0)) {
             w->last_checkpoint = i;
             w->checkpoint = w->s;

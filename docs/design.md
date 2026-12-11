@@ -276,5 +276,9 @@ and the wording of the docs.
 - **Platform files:** the button driver is `main/keypad.c` (the core already owns
   `buttons.h`); generated assets live in `components/courier_core/assets/`, so there's no
   separate assets component.
+- **Checkpoints only save a safe moment** (robot standing; package carried or at rest off
+  a belt), so a snapshot can't capture a fall or a doomed package and loop fails forever.
+- **The screen uses SPI3 (VSPI)**, whose IO_MUX pins are the default 18/23/5, so 80 MHz is
+  within the ESP32's spec on those pins. SPI mode is "Auto" (3 without CS, 0 with CS).
 - **Extra NVS safety:** if the NVS partition is full or from another version it is erased at
   boot, so a damaged partition loses saves instead of stopping the game.

@@ -4,7 +4,7 @@
 ![ESP32](https://img.shields.io/badge/board-ESP32%20DevKit%20V1-E7352C)
 ![ESP-IDF](https://img.shields.io/badge/ESP--IDF-v5.4-blue)
 ![Screen](https://img.shields.io/badge/screen-ST7789%20240%C3%97240-0A7E8C)
-![Tests](https://img.shields.io/badge/host%20tests-570%20checks-brightgreen)
+![Tests](https://img.shields.io/badge/host%20tests-577%20checks-brightgreen)
 
 ![Gravity Courier, level 11 "Meltdown", played by its solution script](docs/media/gravity-courier.gif)
 
@@ -17,11 +17,11 @@ platforms and laser gates, and drop it into the hatch. There are 12 levels in 3 
 with 3 stars per level for delivering, beating par time, and finding the hidden crate.
 
 It's an original game written for this console: original rules, pixel art, levels and
-sounds. It runs at 60 Hz logic and 30 fps on a cheap 240×240 IPS screen, with 7 buttons
+sounds. It targets 60 Hz logic and 30 fps on a cheap 240×240 IPS screen, with 7 buttons
 and a buzzer. Progress and settings are saved on the board.
 
 > **Status:** builds without warnings on ESP-IDF 5.4.4 (with and without the optional TE
-> pin). All 570 host-test checks and 28 Python tool tests pass, and **every level is proven
+> pin). All 577 host-test checks and 28 Python tool tests pass, and **every level is proven
 > finishable** with 3 stars by a recorded solution that CI replays. Not yet tried on a real
 > board and screen: [VERIFY_ON_HARDWARE.md](VERIFY_ON_HARDWARE.md) lists what to check.
 
@@ -190,7 +190,7 @@ state after each script step, and `--hash` for a frame checksum.
 wsl make -C tests
 ```
 
-The command runs 12 test programs (570 checks) covering:
+The command runs 12 test programs (577 checks) covering:
 - the level loader and physics, including max-speed falls never passing through a 1-tile floor
 - conveyors, platforms and lasers; input debounce and fresh-press logic
 - the sound sequencer and save encoding (blank, foreign and bad-CRC data)

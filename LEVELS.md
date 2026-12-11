@@ -104,4 +104,7 @@ Tips from building the 12 levels:
   even while falling, so a crate in the middle of a shaft rewards a well-timed flip.
 - **Lasers follow the level clock:** a laser is on when `(ticks + phase) % (on + off) < on`,
   counting from 0 when the level starts. Leave windows of at least 30 ticks.
+- **Checkpoints only save a safe moment:** the flag activates while the robot is standing
+  and the package is carried or resting off a belt. Touching it mid-fall, or while a loose
+  package rides a belt, does nothing until that's true, so a retry can't start already lost.
 - `make -C host previews` writes a GIF of every solution into `host/out/`.

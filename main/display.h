@@ -8,7 +8,8 @@
 
 typedef struct {
     uint32_t render_us;   /* time spent drawing strips */
-    uint32_t wait_us;     /* time spent waiting for a free buffer (SPI busy) */
+    uint32_t wait_us;     /* time spent waiting for the SPI bus */
+    uint32_t frame_us;    /* whole frame, start to last strip queued */
 } display_stats_t;
 
 esp_err_t display_init(void);

@@ -21,14 +21,14 @@
 #define STATS_US        (5 * 1000000)
 #define GAME_CORE       1
 #define GAME_PRIORITY   5
-#define GAME_STACK      6144
+#define GAME_STACK      8192           /* check "stack free" in the log at the bench */
 
 static const char *TAG = "courier";
 static game_t s_game;                  /* a few KB: keep it off the task stack */
 
 typedef struct {
     int64_t since;
-    uint32_t frames, render_us, wait_us;
+    uint32_t frames, render_us, wait_us, frame_us;
 } stats_t;
 
 static void stats_add(stats_t *st, const display_stats_t *d, int64_t now)
@@ -36,12 +36,14 @@ static void stats_add(stats_t *st, const display_stats_t *d, int64_t now)
     st->frames++;
     st->render_us += d->render_us;
     st->wait_us += d->wait_us;
+    st->frame_us += d->frame_us;
     if (now - st->since < STATS_US)
         return;
     uint32_t n = st->frames ? st->frames : 1;
-    ESP_LOGI(TAG, "fps %" PRIu32 "  draw %.1f ms  spi wait %.1f ms",
+    ESP_LOGI(TAG, "fps %" PRIu32 "  frame %.1f ms  draw %.1f ms  spi wait %.1f ms  stack free %u",
              (uint32_t)(st->frames * 1000000ULL / (uint64_t)(now - st->since)),
-             st->render_us / 1000.0 / n, st->wait_us / 1000.0 / n);
+             st->frame_us / 1000.0 / n, st->render_us / 1000.0 / n, st->wait_us / 1000.0 / n,
+             (unsigned)uxTaskGetStackHighWaterMark(NULL));
     *st = (stats_t){ .since = now };
 }
 

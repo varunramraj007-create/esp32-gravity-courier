@@ -71,8 +71,8 @@ buzzer only beeps at one pitch, and will just click or whine.
 
 | Your module | Set in menuconfig |
 |---|---|
-| **7 pins, no CS** (the common cheap one) | CS pin = `-1`. The SPI mode switches to 3 by itself |
-| 8 pins with CS | defaults are fine (CS 5, mode 0) |
+| **7 pins, no CS** (the common cheap one) | CS pin = `-1`. SPI mode "Auto" (the default) then uses mode 3 |
+| 8 pins with CS | defaults are fine (CS 5, SPI mode Auto → mode 0) |
 | colours look like a photo negative | turn **Invert colours** off (or on) |
 | picture shifted, garbage stripe at one edge | set **X/Y offset**, try `0` and `80` |
 | has a TE pin | wire it to GPIO 19 and set TE pin = `19` |
@@ -104,23 +104,25 @@ If flashing stalls at `Connecting....`, hold the board's **BOOT** button until i
 writing. Leave the monitor with `Ctrl+]`.
 
 The log shows the screen settings once, then the frame rate every 5 seconds. It looks like
-this (your numbers will differ):
+this (your numbers will differ). `spi wait` is time spent waiting for the bus: if it's
+most of `frame`, a faster SPI clock is what raises the frame rate. `stack free` (bytes)
+should stay above about 1000:
 
 ```
 I (412) display: ST7789 ready: SPI 40 MHz mode 0, 24-line strips, TE off
-I (5420) courier: fps 30  draw 6.1 ms  spi wait 9.4 ms
+I (5420) courier: fps 30  frame 24.8 ms  draw 6.1 ms  spi wait 17.9 ms  stack free 5100
 ```
 
 ## Troubleshooting
 
 | You see | Try |
 |---|---|
-| **White screen**, backlight on | reset or DC wire wrong or loose. On a no-CS module, set CS to `-1` (SPI mode 3) |
+| **White screen**, backlight on | reset or DC wire wrong or loose. On a no-CS module, set CS to `-1` with SPI mode Auto (or force mode 3) |
 | **Black screen** | check VCC/GND and BLK. Set BLK to `-1` and wire BLK to 3V3 to rule out the backlight |
 | **Wrong colours** (blue sky is orange, etc.) | flip **Invert colours** |
 | **Image shifted**, noise along one edge | set **X/Y offset** (0 or 80 on most 240×240 panels) |
 | **Diagonal tear** while scrolling | set SPI clock to 80 MHz. If it's still visible, try panel refresh `0x0B` or `0x13`, or wire TE if your module has it |
-| Garbled picture at 80 MHz | long jumpers: shorten them, or go back to 40 MHz |
+| Garbled picture at 80 MHz | 80 MHz needs SCK/MOSI/CS on the default pins 18/23/5. Then shorten long jumpers, or go back to 40 MHz |
 | A button does nothing / triggers by itself | check it goes to the right GPIO and **GND** (not 3V3). Test the switch's legs: 12 mm switches connect in pairs |
 | Silent buzzer | it may be an active buzzer, or the sound setting is off. A coil buzzer needs the transistor circuit above |
 | Board resets when the screen turns on | weak USB port or cable: use a powered hub or a different cable |
