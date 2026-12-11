@@ -262,7 +262,7 @@ and the wording of the docs.
 
 ## 9. Repo and delivery
 
-- Local repo: `D:\Linux\project6\gravity-courier` (`main` branch). Proposed GitHub name:
+- Local repo: `project6/gravity-courier` (`main` branch). Proposed GitHub name:
   `esp32-gravity-courier`, created and pushed **only with the owner's OK**. If that can't
   happen remotely, it waits until they're home.
 - Commit style: Conventional Commits, like the earlier repos.

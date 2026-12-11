@@ -12,7 +12,7 @@
 
 ## Global Constraints
 
-- ESP-IDF **5.4.4**, target **esp32** (ESP32-WROOM-32, 4 MB flash, no PSRAM). Local firmware build: `powershell -NoProfile -ExecutionPolicy Bypass -File C:\Users\varun\AppData\Local\Temp\claude\s\267204971910\scratchpad\idf54.ps1 D:\Linux\project6\gravity-courier build`
+- ESP-IDF **5.4.4**, target **esp32** (ESP32-WROOM-32, 4 MB flash, no PSRAM). Local firmware build: `idf.py build` from the ESP-IDF 5.4 PowerShell shortcut, in the project folder
 - `components/courier_core` must not include any ESP-IDF or FreeRTOS header.
 - C11, `-Wall -Wextra -Werror` for host builds; no compiler warnings in the firmware build.
 - Host side: no dependencies beyond libc and Python 3 stdlib. Vendored third-party code: single file + licence.

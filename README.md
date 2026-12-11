@@ -5,6 +5,7 @@
 ![ESP-IDF](https://img.shields.io/badge/ESP--IDF-v5.4-blue)
 ![Screen](https://img.shields.io/badge/screen-ST7789%20240%C3%97240-0A7E8C)
 ![Tests](https://img.shields.io/badge/host%20tests-577%20checks-brightgreen)
+[![CI](https://github.com/varunramraj007-create/esp32-gravity-courier/actions/workflows/ci.yml/badge.svg)](https://github.com/varunramraj007-create/esp32-gravity-courier/actions/workflows/ci.yml)
 
 ![Gravity Courier, level 11 "Meltdown", played by its solution script](docs/media/gravity-courier.gif)
 
@@ -83,10 +84,14 @@ resistors (the ESP32's internal pull-ups are used). There's a diagram in the
 
 ## 3. Quick start
 
-Open the **ESP-IDF 5.4 PowerShell** shortcut from the desktop, then:
+Open the **ESP-IDF 5.4 PowerShell** shortcut from the desktop, then get the code:
 
 ```powershell
-cd D:\Linux\project6\gravity-courier
+git clone https://github.com/varunramraj007-create/esp32-gravity-courier.git
+```
+
+```powershell
+cd esp32-gravity-courier
 ```
 
 ```powershell

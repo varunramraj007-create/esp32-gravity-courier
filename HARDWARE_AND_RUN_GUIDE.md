@@ -82,10 +82,14 @@ buzzer only beeps at one pitch, and will just click or whine.
 1. Install the **CP210x** or **CH340** USB driver if Windows doesn't show a COM port when
    the board is plugged in (Device Manager → Ports).
 2. Open the **ESP-IDF 5.4 PowerShell** shortcut from the desktop.
-3. Go to the project:
+3. Get the code and go into it:
 
 ```powershell
-cd D:\Linux\project6\gravity-courier
+git clone https://github.com/varunramraj007-create/esp32-gravity-courier.git
+```
+
+```powershell
+cd esp32-gravity-courier
 ```
 
 4. Set your screen variant (optional; the defaults suit an 8-pin module):
