@@ -1,0 +1,10 @@
+# Level 6 - Rush Hour
+20 R      # walk to the package
+4 RB      # grab it
+104 R     # onto the fast floor belt, past the ceiling spikes
+4 A       # flip before the floor spikes
+45 -
+205 R     # walk against the ceiling belt to the crate
+4 A       # down onto the floor belt
+45 R
+220 R     # against the floor belt to the hatch

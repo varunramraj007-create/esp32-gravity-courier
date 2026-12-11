@@ -1,0 +1,21 @@
+# Level 8 - Elevator
+30 R      # walk to the package
+4 RB      # grab it
+92 R      # to the edge of the floor (not over the shaft)
+150 -     # wait for the lift to come down
+170 R     # step onto the lift, ride up, walk onto the ledge
+6 -
+4 A       # flip over the spikes
+45 -
+54 R      # past the spikes, stop before the hanging block
+6 -
+4 A       # down
+45 -
+86 R      # under the block
+6 -
+4 A       # up for the crate
+45 -
+6 -
+4 A       # down to the hatch
+45 -
+60 R

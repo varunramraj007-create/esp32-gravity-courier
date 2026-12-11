@@ -1,0 +1,14 @@
+# Level 9 - Laser Gate
+20 R      # walk to the package
+4 RB      # grab it
+106 R     # through the first gate while it's off, up to the block
+6 -
+4 A       # flip over the block
+45 -
+60 R      # stop before the second gate
+85 -      # wait for it to switch off
+160 R     # through it, the crate, and the third gate
+6 -
+4 A       # down
+45 -
+40 R      # to the hatch

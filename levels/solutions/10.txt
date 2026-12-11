@@ -1,0 +1,14 @@
+# Level 10 - Crossfire
+20 R      # walk to the package
+4 RB      # grab it
+40 R      # stop before the floor beam
+36 -      # wait for it to switch off
+50 R      # along the floor under the dark beam
+45 RA     # flip while walking: fly up past the ceiling beam's start
+60 R      # along the ceiling while that beam is off
+6 -
+4 A       # drop through the crate
+45 -
+30 R      # stop before the vertical gate
+70 -      # wait for it to switch off
+140 R     # through it to the hatch

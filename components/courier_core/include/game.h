@@ -49,4 +49,7 @@ void game_tick(game_t *g, uint8_t raw_buttons, tone_fn tone, void *ctx);
 int game_level_unlocked(const game_t *g, int level);
 uint8_t game_brightness_pct(const game_t *g);
 
+/* Jump straight into PLAY on a level (used by menus and the laptop player). */
+void game_start_level(game_t *g, int level);
+
 #endif /* GAME_H */

@@ -1,0 +1,23 @@
+# Level 12 - Last Shift
+30 R      # walk to the package
+4 RB      # grab it (heavy)
+136 R     # to the edge of the gap
+130 -     # wait for the platform to pick us up
+90 -      # ride it
+296 R     # walk off it, checkpoint, through the gate, along the belt
+6 -
+4 A       # flip before the floor spikes
+45 -
+78 R      # over the spikes
+6 -
+4 A       # down to the second checkpoint
+45 -
+10 R
+6 -
+4 A       # up, away from the floor beam
+45 -
+155 R     # along the ceiling to the crate
+6 -
+4 A       # down
+45 -
+60 R      # to the hatch

@@ -1,0 +1,19 @@
+# Level 4 - Heavy Load
+50 R      # walk up to the block
+6 -
+4 A       # flip: the package falls up to the ceiling too
+45 -
+30 R      # walk to the package on the ceiling
+4 RB      # grab it (now heavy and slow)
+225 R     # over the floor spikes, stop before the ceiling spikes
+6 -
+4 A       # down
+45 -
+126 R     # under the ceiling spikes
+6 -
+4 A       # up for the crate
+45 -
+6 -
+4 A       # down to the hatch
+45 -
+90 R

@@ -1,0 +1,12 @@
+# Level 1 - First Delivery
+20 R      # walk to the package
+4 RB      # grab it
+90 R      # walk up to the block
+6 -
+4 A       # flip to the ceiling
+40 -
+60 R      # walk over the block, past the crate
+6 -
+4 A       # flip back down
+45 -
+100 R     # walk to the hatch

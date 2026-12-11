@@ -1,0 +1,21 @@
+# Level 11 - Meltdown
+20 R      # walk to the package
+4 RB      # grab it
+99 R      # along the fast belt and through the first gate while it's off
+6 -
+4 A       # flip before the floor spikes
+45 -
+100 R     # along the ceiling, through the checkpoint
+6 -
+4 A       # down onto the backward belt
+45 -
+26 -      # let the belt carry us back a little: times the second gate
+300 R     # against the belt, through the second gate, under the block
+6 -
+4 A       # flip before the spikes, clear of the hanging block
+45 -
+40 R
+6 -
+4 A       # down through the crate
+45 -
+40 R      # to the hatch

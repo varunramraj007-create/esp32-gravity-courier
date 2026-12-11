@@ -1,0 +1,20 @@
+# Level 2 - Upside Down
+30 R      # walk to the package
+4 RB      # grab it
+34 R      # stop short of the pit
+6 -
+4 A       # flip: cross the pit on the ceiling
+45 -
+60 R      # over the pit, stop before the hanging wall
+6 -
+4 A       # back down to the floor
+45 -
+56 R      # under the hanging wall
+6 -
+4 A       # up again for the crate
+45 -
+54 R
+6 -
+4 A       # down to the hatch
+45 -
+60 R

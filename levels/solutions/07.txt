@@ -1,0 +1,14 @@
+# Level 7 - Lift Off
+20 R      # walk to the package
+4 RB      # grab it
+76 R      # to the very edge of the floor
+400 -     # wait for the platform to come back and pick us up
+120 R     # walk off the platform, up to the block
+6 -
+4 A       # flip over the block, through the crate
+45 -
+50 R
+6 -
+4 A       # down
+45 -
+60 R      # to the hatch

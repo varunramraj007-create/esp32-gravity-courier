@@ -1,0 +1,20 @@
+# Level 3 - Mind the Spikes
+20 R      # walk to the package
+4 RB      # grab it
+36 R      # stop before the floor spikes
+6 -
+4 A       # flip to the ceiling
+45 -
+70 R      # over the floor spikes, stop before the ceiling spikes
+6 -
+4 A       # down
+45 -
+100 R     # through the checkpoint, stop before the next floor spikes
+6 -
+4 A       # up
+45 -
+60 R      # over the spikes and the crate
+6 -
+4 A       # down before the ceiling spikes
+45 -
+90 R      # to the hatch

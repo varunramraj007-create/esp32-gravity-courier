@@ -1,0 +1,17 @@
+# Level 5 - Conveyor Belt
+20 R      # walk to the package
+4 RB      # grab it
+6 -
+4 A       # flip before the spikes
+45 -
+116 R     # ride the ceiling belt
+6 -
+4 A       # drop onto the crate
+45 -
+4 A       # straight back up
+45 -
+79 R      # the ceiling belt again, stop before the hanging block
+6 -
+4 A       # down
+45 -
+110 R     # to the hatch
