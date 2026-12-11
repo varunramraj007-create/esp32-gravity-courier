@@ -266,3 +266,15 @@ and the wording of the docs.
   `esp32-gravity-courier`, created and pushed **only with the owner's OK**. If that can't
   happen remotely, it waits until they're home.
 - Commit style: Conventional Commits, like the earlier repos.
+
+## 10. Changed during build
+
+- **Saws were dropped.** Spikes and timed laser gates cover the hazard role; a third hazard
+  added art and rules without new puzzles.
+- **Laptop player is a script replayer** (GIF and PNG output, `--trace` for designing
+  solutions), not an interactive laptop game. The GIF uses the game's own 16-colour palette.
+- **Platform files:** the button driver is `main/keypad.c` (the core already owns
+  `buttons.h`); generated assets live in `components/courier_core/assets/`, so there's no
+  separate assets component.
+- **Extra NVS safety:** if the NVS partition is full or from another version it is erased at
+  boot, so a damaged partition loses saves instead of stopping the game.

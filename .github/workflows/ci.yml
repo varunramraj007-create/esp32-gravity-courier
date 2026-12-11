@@ -1,0 +1,47 @@
+# On every push / pull request: run the host tests and tool checks, prove a
+# level through the laptop player, and build the firmware with ESP-IDF v5.4.4.
+# No secrets are used.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  host-tests:
+    name: game core tests + tool checks (no hardware)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Host unit tests (includes replays of all 12 solutions)
+        run: make -C tests
+      - name: Tool tests
+        run: python3 -m unittest discover -s tools
+      - name: Generated levels are up to date
+        run: python3 tools/levelc.py levels components/courier_core/assets/levels_gen.c --check
+      - name: Generated sprites are up to date
+        run: python3 tools/spritec.py sprites components/courier_core/assets/sprites_gen.c components/courier_core/include/sprites.h --check
+      - name: Laptop player builds and finishes level 1
+        run: |
+          make -C host
+          cd host && ./courier --level 1 --script ../levels/solutions/01.txt
+
+  firmware:
+    name: ESP-IDF build
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build firmware
+        uses: espressif/esp-idf-ci-action@v1
+        with:
+          esp_idf_version: v5.4.4
+          target: esp32
+          path: .
+      - uses: actions/upload-artifact@v7
+        with:
+          name: firmware
+          path: |
+            build/bootloader/bootloader.bin
+            build/partition_table/partition-table.bin
+            build/gravity_courier.bin
+            build/flash_args

@@ -60,3 +60,48 @@ python3 tools/levelc.py levels/ components/courier_core/assets/levels_gen.c
 The tool checks your file and tells you the file, the line and what's wrong if something
 doesn't fit the rules above. CI runs it with `--check` to make sure the generated file is
 up to date.
+
+## Proving your level can be finished
+
+Every level ships with a **solution**: a button script in `levels/solutions/NN.txt` (the
+number is the level's position, `01` for the first file). The tests replay each one and fail
+if the level can't be delivered, so a level can never be impossible by accident.
+
+```
+# Example (not a real solution)
+20 R      # hold Right for 20 ticks (60 ticks = 1 second)
+4 RB      # Right + B together: grab the package
+6 -       # let go of everything (stop)
+4 A       # flip
+45 -      # wait while the robot falls
+```
+
+Each line is `ticks buttons`, where buttons are any of `U D L R A B S` (S = START) or `-` for
+none. `#` starts a comment. The game starts straight in the level.
+
+Try your script with the laptop player (Ubuntu or WSL):
+
+```
+make -C host
+cd host
+./courier --level 3 --script ../levels/solutions/03.txt --trace --gif out/03.gif
+```
+
+`--trace` prints the robot's position, tile, gravity, package state, checkpoint and crate
+after every script line, which makes it easy to see where a run goes wrong. The exit code
+is 0 when the package is delivered. Then run `make -C tests`: it lists the stars each
+solution earns.
+
+Tips from building the 12 levels:
+
+- **Stop before you flip.** A only works while standing, and after you let go of a direction
+  the robot keeps walking for about 3 ticks (button debounce), so use `6 -` then `4 A`.
+  A flip across a full room takes about 41 ticks; wait `45 -`.
+- **Keep platform paths clear.** A platform moving into the robot from the side isn't
+  pushed away specially: the robot is stuck until the platform moves on. Design paths so
+  the robot can't stand in them except to ride.
+- **Mid-air crates are fine.** The crate is collected the moment the robot overlaps it,
+  even while falling, so a crate in the middle of a shaft rewards a well-timed flip.
+- **Lasers follow the level clock:** a laser is on when `(ticks + phase) % (on + off) < on`,
+  counting from 0 when the level starts. Leave windows of at least 30 ticks.
+- `make -C host previews` writes a GIF of every solution into `host/out/`.
