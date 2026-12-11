@@ -1,0 +1,16 @@
+. 000000 transparent
+k 0b0d17 outline black
+w f4f4f4 white
+g 9aa3b5 light grey
+d 4a5268 dark grey
+n 1c2235 navy (background)
+y ffcc33 yellow
+o ff8a1e orange
+r e8364f red
+b 9a5b34 cardboard brown
+t d9a066 tape tan
+c 3ad1e6 cyan
+e 2f6fd8 blue
+l 7ee05a lime
+m d256c8 magenta
+s 6b7a99 steel
